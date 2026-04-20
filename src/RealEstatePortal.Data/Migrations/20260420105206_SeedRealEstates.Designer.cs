@@ -12,7 +12,7 @@ using RealEstatePortal.Data;
 namespace RealEstatePortal.Data.Migrations
 {
     [DbContext(typeof(RealEstateDbContext))]
-    [Migration("20260407102952_SeedRealEstates")]
+    [Migration("20260420105206_SeedRealEstates")]
     partial class SeedRealEstates
     {
         /// <inheritdoc />
@@ -955,15 +955,15 @@ namespace RealEstatePortal.Data.Migrations
                         {
                             Id = "33333333-3333-3333-3333-333333333333",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "a29cf631-1bcf-41a2-82cf-79bbb98f9e00",
+                            ConcurrencyStamp = "8f87c293-4b66-415b-9802-498e511c0d92",
                             Email = "admin@test.com",
                             EmailConfirmed = true,
                             LockoutEnabled = false,
                             NormalizedEmail = "ADMIN@TEST.COM",
                             NormalizedUserName = "ADMIN@TEST.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEJTV77ZtEMelMd9UuE0oTawOSiCvzLiCRgByE+XrL67DDszJf50bxJHaaGAVY1en2w==",
+                            PasswordHash = "AQAAAAIAAYagAAAAEAweRYogiO9q7APl67xmfHVmWO7ZaBpz8Cfd1Y1gr5z2AOyt7f6wPHZWqgMnn2wG5w==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "2c0a31b3-a75a-4f46-97f5-915351a1ca84",
+                            SecurityStamp = "e8ceaeb8-6325-43e1-b211-15ae69a1cb68",
                             TwoFactorEnabled = false,
                             UserName = "admin@test.com"
                         });

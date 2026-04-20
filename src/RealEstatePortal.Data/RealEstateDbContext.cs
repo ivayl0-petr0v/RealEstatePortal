@@ -29,22 +29,24 @@
         {
             base.OnModelCreating(builder);
 
-            builder.ApplyConfiguration(new AgentConfiguration());
-            builder.ApplyConfiguration(new AgentLanguageConfiguration());
             builder.ApplyConfiguration(new CategoryConfiguration());
             builder.ApplyConfiguration(new CityConfiguration());
             builder.ApplyConfiguration(new FeatureConfiguration());
-            builder.ApplyConfiguration(new InquiryConfiguration());
             builder.ApplyConfiguration(new LanguageConfiguration());
-            builder.ApplyConfiguration(new RealEstateConfiguration());
-            builder.ApplyConfiguration(new RealEstateFeatureConfiguration());
-            builder.ApplyConfiguration(new RealEstateImageConfiguration());
-            builder.ApplyConfiguration(new UserFavoriteRealEstateConfiguration());
             
-            //Roles
             builder.ApplyConfiguration(new RoleConfiguration());
             builder.ApplyConfiguration(new AdminUserConfiguration());
             builder.ApplyConfiguration(new UserRoleConfiguration());
+
+            builder.ApplyConfiguration(new AgentConfiguration());
+
+            builder.ApplyConfiguration(new RealEstateConfiguration());
+
+            builder.ApplyConfiguration(new AgentLanguageConfiguration());
+            builder.ApplyConfiguration(new RealEstateFeatureConfiguration());
+            builder.ApplyConfiguration(new RealEstateImageConfiguration());
+            builder.ApplyConfiguration(new InquiryConfiguration());
+            builder.ApplyConfiguration(new UserFavoriteRealEstateConfiguration());
         }
     }
 }
