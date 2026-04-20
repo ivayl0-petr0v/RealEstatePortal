@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RealEstatePortal.GCommon.Exceptions;
 using Services.Core.Contracts;
-using System.Security.Claims;
 using ViewModels.RealEstate;
 using static GCommon.ApplicationConstants;
 using static GCommon.OutputMessages.RealEstate;
@@ -13,13 +12,19 @@ public class RealEstateController : BaseController
 {
     private readonly IRealEstateService realEstateService;
     private readonly IAgentService agentService;
+    private readonly ICategoryService categoryService;
+    private readonly ICityService cityService;
+    private readonly IFeatureService featureService;
     private readonly ILogger<RealEstateController> logger;
     private readonly IWebHostEnvironment webHostEnvironment;
 
-    public RealEstateController(IRealEstateService realEstateService, IAgentService agentService, ILogger<RealEstateController> logger, IWebHostEnvironment webHostEnvironment)
+    public RealEstateController(IRealEstateService realEstateService, IAgentService agentService, ICategoryService categoryService, ICityService cityService, IFeatureService featureService, ILogger<RealEstateController> logger, IWebHostEnvironment webHostEnvironment)
     {
         this.realEstateService = realEstateService;
         this.agentService = agentService;
+        this.categoryService = categoryService;
+        this.cityService = cityService;
+        this.featureService = featureService;
         this.logger = logger;
         this.webHostEnvironment = webHostEnvironment;
     }
@@ -51,9 +56,9 @@ public class RealEstateController : BaseController
 
         var model = new RealEstateFormModel
         {
-            Categories = await realEstateService.GetAllCategoriesAsync(),
-            Cities = await realEstateService.GetAllCitiesAsync(),
-            Features = await realEstateService.GetAllFeaturesAsync()
+            Categories = await categoryService.GetAllCategoriesAsync(),
+            Cities = await cityService.GetAllCitiesAsync(),
+            Features = await featureService.GetAllFeaturesAsync()
         };
 
         return View(model);
@@ -143,9 +148,9 @@ public class RealEstateController : BaseController
         }
 
         var formModel = await realEstateService.GetRealEstateForEditByIdAsync(id);
-        formModel!.Categories = await realEstateService.GetAllCategoriesAsync();
-        formModel.Cities = await realEstateService.GetAllCitiesAsync();
-        formModel.Features = await realEstateService.GetAllFeaturesAsync();
+        formModel!.Categories = await categoryService.GetAllCategoriesAsync();
+        formModel.Cities = await cityService.GetAllCitiesAsync();
+        formModel.Features = await featureService.GetAllFeaturesAsync();
 
         return View(formModel);
     }
@@ -277,8 +282,8 @@ public class RealEstateController : BaseController
 
     private async Task LoadDropdownDataAsync(RealEstateFormModel model)
     {
-        model.Categories = await realEstateService.GetAllCategoriesAsync();
-        model.Cities = await realEstateService.GetAllCitiesAsync();
-        model.Features = await realEstateService.GetAllFeaturesAsync();
+        model.Categories = await categoryService.GetAllCategoriesAsync();
+        model.Cities = await cityService.GetAllCitiesAsync();
+        model.Features = await featureService.GetAllFeaturesAsync();
     }
 }

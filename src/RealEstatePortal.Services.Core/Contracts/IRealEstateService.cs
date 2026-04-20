@@ -1,18 +1,12 @@
-﻿namespace RealEstatePortal.Services.Core.Contracts;
-
-using RealEstatePortal.Web.ViewModels.Admin;
+﻿using RealEstatePortal.Web.ViewModels.Admin;
 using RealEstatePortal.Web.ViewModels.RealEstate;
 using RealEstatePortal.Web.ViewModels.RealEstate.Common;
+
+namespace RealEstatePortal.Services.Core.Contracts;
 
 public interface IRealEstateService
 {
     Task<AllRealEstatesQueryModel> GetAllRealEstatesAsync(AllRealEstatesQueryModel queryModel, string? userId = null);
-
-    Task<IEnumerable<SelectListItemViewModel>> GetAllCategoriesAsync();
-
-    Task<IEnumerable<SelectListItemViewModel>> GetAllCitiesAsync();
-
-    Task<IEnumerable<FeatureCheckboxViewModel>> GetAllFeaturesAsync();
 
     Task<string> CreateRealEstateAsync(RealEstateFormModel model, string agentId, string imageFolderPath);
 

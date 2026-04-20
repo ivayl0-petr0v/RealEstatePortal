@@ -9,7 +9,6 @@ using Microsoft.EntityFrameworkCore;
 using RealEstatePortal.Web.ViewModels.Admin;
 using System.IO;
 using Web.ViewModels.RealEstate;
-using Web.ViewModels.RealEstate.Common;
 
 public class RealEstateService : IRealEstateService
 {
@@ -75,46 +74,6 @@ public class RealEstateService : IRealEstateService
             .ToListAsync();
 
         return queryModel;
-    }
-
-    public async Task<IEnumerable<SelectListItemViewModel>> GetAllCategoriesAsync()
-    {
-        return await baseRepository
-            .AllReadonly<Category>()
-            .OrderBy(c => c.Name)
-            .Select(c => new SelectListItemViewModel
-            {
-                Id = c.Id,
-                Name = c.Name,
-            })
-            .ToListAsync();
-    }
-
-    public async Task<IEnumerable<SelectListItemViewModel>> GetAllCitiesAsync()
-    {
-        return await baseRepository
-            .AllReadonly<City>()
-            .OrderBy(c => c.Name)
-            .Select(c => new SelectListItemViewModel
-            {
-                Id = c.Id,
-                Name = c.Name
-            })
-            .ToListAsync();
-    }
-
-    public async Task<IEnumerable<FeatureCheckboxViewModel>> GetAllFeaturesAsync()
-    {
-        return await baseRepository
-            .AllReadonly<Feature>()
-            .OrderBy(c => c.Name)
-            .Select(f => new FeatureCheckboxViewModel
-            {
-                Id = f.Id,
-                Name = f.Name
-            })
-            .ToListAsync();
-
     }
 
     public async Task<string> CreateRealEstateAsync(RealEstateFormModel model, string agentId, string imageFolderPath)

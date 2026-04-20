@@ -30,6 +30,9 @@ public class Program
         //Register services
         builder.Services.AddScoped<IAgentService, AgentService>();
         builder.Services.AddScoped<IRealEstateService, RealEstateService>();
+        builder.Services.AddScoped<ICategoryService, CategoryService>();
+        builder.Services.AddScoped<ICityService, CityService>();
+        builder.Services.AddScoped<IFeatureService, FeatureService>();
 
         builder.Services
             .AddDefaultIdentity<ApplicationUser>(options =>
