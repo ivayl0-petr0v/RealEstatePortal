@@ -39,7 +39,7 @@ public class BaseRepository : IBaseRepository, IDisposable
     {
         await DbSet<T>().AddAsync(entity);
         int result = await SaveChangesAsync();
-        return result == 1;
+        return result > 0;
     }
 
     public void Update<T>(T entity) where T : class

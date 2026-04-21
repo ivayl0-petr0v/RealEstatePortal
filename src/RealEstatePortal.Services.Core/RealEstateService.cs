@@ -68,8 +68,7 @@ public class RealEstateService : IRealEstateService
                 RoomsCount = re.RoomsCount,
                 BedroomsCount = re.BedroomsCount,
                 BathroomsCount = re.BathroomsCount,
-                IsFavorite = userId != null &&
-                         re.FavoriteRealEstates.Any(f => f.UserId == userId)
+                IsFavorite = userId != null && re.FavoriteRealEstates.Any(f => f.UserId == userId)
             })
             .ToListAsync();
 
@@ -366,7 +365,7 @@ public class RealEstateService : IRealEstateService
 
         if (favorite == null)
         {
-            
+
             await baseRepository.AddAsync(new UserFavoriteRealEstate
             {
                 RealEstateId = Guid.Parse(realEstateId),
