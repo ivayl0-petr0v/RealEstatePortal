@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Already an Agent";
+}
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="form-card text-center p-5" style="max-width: 650px; width: 100%;">
+        
+        <i class="bi bi-check-circle-fill display-1 mb-3" style="color: #008C72;"></i>
+        
+        <h3 class="mb-4">You are already an Agent!</h3>
+        
+        <p class="text-muted mb-5" style="font-size: 1.1rem;">
+            You have an active broker profile in our platform. You already have full permissions to publish and manage your real estate listings.
+        </p>
+        
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a asp-controller="RealEstate" asp-action="Index" class="btn btn-outline-theme btn-lg">
+                <i class="bi bi-search me-2"></i> Browse Properties
+            </a>
+            
+            <a asp-controller="RealEstate" asp-action="Create" class="btn btn-theme btn-lg">
+                <i class="bi bi-plus-lg me-2"></i> Create Property
+            </a>
+        </div>
+        
+    </div>
+</div>

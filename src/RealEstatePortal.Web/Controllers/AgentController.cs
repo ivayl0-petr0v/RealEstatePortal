@@ -31,6 +31,20 @@ public class AgentController : BaseController
     [HttpGet]
     public async Task<IActionResult> Create()
     {
+        string userId = GetCurrentUserId()!;
+
+        bool isAlreadyAgent = await agentService.ExistsByIdAsync(userId);
+
+        if (isAlreadyAgent)
+        {
+            return RedirectToAction(nameof(AlreadyAgent));
+        }
+
+        return View(new AgentFormModel());
+    }
+
+    public async Task<IActionResult> AlreadyAgent()
+    {
         return View();
     }
 
